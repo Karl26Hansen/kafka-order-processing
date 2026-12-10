@@ -1,0 +1,1 @@
+This project uses Gradle multi-project build. One repository and one Gradle wrapper, but each microservice is an independently buildable and deployable application.
