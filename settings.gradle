@@ -2,3 +2,4 @@ rootProject.name = 'kafka-order-processing'
 
 include 'services:order-service'
 include 'services:inventory-service'
+include 'contracts:event-contracts'

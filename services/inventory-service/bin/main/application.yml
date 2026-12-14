@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: inventory-service
+
+kafka:
+  bootstrap-servers: localhost:9092
+
+  consumer:
+    group-id: inventory-service
+    auto-offset-reset: earliest
+    key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+    properties:
+      spring.json.trusted.packages: com.kafkaorderprocessing.contracts.events
+      spring.json.value.default.type: com.kafkaorderprocessing.contracts.events.OrderCreated
+      spring.json.use.type.headers: false 
+
+server:
+  port: 8082
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
